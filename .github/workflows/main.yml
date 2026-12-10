@@ -3,9 +3,13 @@ name: Build Bentley Restaurant Photo Mode
 on:
   push:
     branches: [ main, master ]
+    tags: [ "v*" ]
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -26,3 +30,15 @@ jobs:
         with:
           path: _releases
           create_attestations: false
+
+      - name: Publish experimental GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Bentley Restaurant Photo Mode ${{ github.ref_name }}
+          body: |
+            Experimental build. The author has not verified in-game behavior or Android compatibility.
+            Requires Bentley's Fast Food if you want to stage its restaurant interior.
+          files: _releases/*.zip
+          prerelease: true
+          fail_on_unmatched_files: true

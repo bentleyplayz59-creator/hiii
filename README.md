@@ -14,7 +14,7 @@
 
 A separate, optional photography utility for **Bentley's Fast Food**. It temporarily stages selected vanilla villagers inside the restaurant for promotional screenshots.
 
-<badge>Experimental preview</badge>
+**Experimental preview — in-game testing has not yet been confirmed.**
 
 **Important:** The repository's original notes state that this mod has not yet been compiled or tested in-game by its author. The release is provided as an experimental preview, not a verified stable mod. It requires Bentley's Fast Food to be installed.
 
